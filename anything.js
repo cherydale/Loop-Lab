@@ -512,11 +512,9 @@ const projectGrid = document.getElementById('project-grid');
 const searchInput = document.getElementById('search-input');
 const resultCount = document.getElementById('result-count');
 const emptyState = document.getElementById('empty-state');
-const projectDialog = document.getElementById('project-dialog');
 const inventoryList = document.getElementById('inventory-list');
 const recommendationList = document.getElementById('recommendation-list');
 const recommendationTitle = document.getElementById('recommendation-title');
-let activeFilter = 'all';
 let activeProject = null;
 let activeStepIndex = 0;
 const inventoryMaterials = [
@@ -674,9 +672,8 @@ function renderRecommendations() {
 function renderProjects() {
 	const query = searchInput.value.trim().toLowerCase();
 	const visibleProjects = projects.filter(project => {
-		const matchesFilter = activeFilter === 'all' || project.category === activeFilter;
 		const searchableText = [project.title, project.summary, project.material, ...project.materials].join(' ').toLowerCase();
-		return matchesFilter && searchableText.includes(query);
+		return searchableText.includes(query);
 	});
 
 	projectGrid.replaceChildren();
@@ -870,7 +867,7 @@ function renderStepArtwork(project, stepIndex) {
 	return svg;
 }
 
-function openProject(project) {
+function openProject(project, addHistory = true) {
 	activeProject = project;
 	activeStepIndex = 0;
 	document.getElementById('dialog-title').textContent = project.title;
@@ -917,7 +914,7 @@ function openProject(project) {
 
 	renderGuideStep();
 
-	projectDialog.showModal();
+	showPage('project', addHistory);
 }
 
 function renderGuideStep() {
@@ -964,22 +961,10 @@ document.getElementById('step-previous').addEventListener('click', () => {
 document.getElementById('step-next').addEventListener('click', () => {
 	if (!activeProject) return;
 	if (activeStepIndex === activeProject.steps.length - 1) {
-		projectDialog.close();
+		showPage('make', true);
 		return;
 	}
 	goToGuideStep(activeStepIndex + 1);
-});
-
-document.querySelectorAll('.filter-btn').forEach(button => {
-	button.addEventListener('click', () => {
-		activeFilter = button.dataset.filter;
-		document.querySelectorAll('.filter-btn').forEach(filterButton => {
-			const isActive = filterButton === button;
-			filterButton.classList.toggle('active', isActive);
-			filterButton.setAttribute('aria-pressed', String(isActive));
-		});
-		renderProjects();
-	});
 });
 
 document.getElementById('clear-inventory').addEventListener('click', () => {
@@ -1004,12 +989,12 @@ materialsToggle.addEventListener('click', () => {
 });
 
 searchInput.addEventListener('input', renderProjects);
-document.getElementById('dialog-close').addEventListener('click', () => projectDialog.close());
-projectDialog.addEventListener('click', event => {
-	if (event.target === projectDialog) projectDialog.close();
-});
+const projectGuideView = document.getElementById('project-view');
+document.getElementById('project-back').addEventListener('click', () => showPage('make', true));
 document.addEventListener('keydown', event => {
-	if (event.key === '/' && !projectDialog.open && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+	if (event.key === 'Escape' && !projectGuideView.hidden) {
+		showPage('make', true);
+	} else if (event.key === '/' && projectGuideView.hidden && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
 		event.preventDefault();
 		searchInput.focus();
 	}
@@ -1039,9 +1024,14 @@ function showPage(viewName, addHistory) {
 		}
 	});
 
-	document.title = viewTitles[viewName];
-	if (addHistory && window.location.hash !== `#${viewName}`) {
-		window.history.pushState({ view: viewName }, '', `#${viewName}`);
+	document.title = viewName === 'project' && activeProject
+		? `${activeProject.title} | Loop Lab`
+		: viewTitles[viewName];
+	const route = viewName === 'project' && activeProject
+		? `#project/${activeProject.id}`
+		: `#${viewName}`;
+	if (addHistory && window.location.hash !== route) {
+		window.history.pushState({ view: viewName, projectId: viewName === 'project' && activeProject ? activeProject.id : null }, '', route);
 	}
 	window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -1053,13 +1043,20 @@ document.querySelectorAll('[data-open-view]').forEach(control => {
 	});
 });
 
-window.addEventListener('popstate', () => {
-	const requestedView = window.location.hash.slice(1);
+function showLocationView() {
+	const [requestedView, projectId] = window.location.hash.slice(1).split('/');
+	if (requestedView === 'project') {
+		const project = projects.find(item => item.id === projectId);
+		if (project) {
+			openProject(project, false);
+			return;
+		}
+	}
 	showPage(viewTitles[requestedView] ? requestedView : 'make', false);
-});
+}
 
-const initialView = window.location.hash.slice(1);
-showPage(viewTitles[initialView] ? initialView : 'make', false);
+window.addEventListener('popstate', showLocationView);
+showLocationView();
 
 renderInventory();
 renderRecommendations();

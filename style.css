@@ -193,10 +193,6 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); fo
 .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: .87rem; }
 .search-field input::placeholder { color: #8d978f; }
 kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); background: var(--paper); font-size: .7rem; }
-.filters { display: flex; flex-wrap: wrap; gap: 7px; }
-.filter-btn { min-height: 36px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); background: transparent; font-size: .77rem; font-weight: 800; cursor: pointer; }
-.filter-btn:hover { border-color: var(--green); color: var(--green); }
-.filter-btn.active { border-color: var(--green); color: var(--surface); background: var(--green); }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
 .project-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); animation: arrive .35s ease-out both; }
 .project-card:hover { border-color: #9da99c; }
@@ -242,9 +238,15 @@ kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color
 .footer-brand .brand-mark { width: 25px; font-size: 1.2rem; }
 .site-footer p, .footer-year { margin: 0; color: var(--muted); font-size: .74rem; }
 
-.project-dialog { position: fixed; width: min(100% - 28px, 680px); max-width: 680px; max-height: min(88vh, 850px); padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--surface); box-shadow: 0 18px 70px rgba(19, 32, 24, .24); }
-.project-dialog::backdrop { background: rgba(17, 26, 22, .62); backdrop-filter: blur(3px); }
-.dialog-close { position: absolute; z-index: 2; top: 13px; right: 13px; display: grid; width: 36px; aspect-ratio: 1; place-items: center; border: 1px solid rgba(28, 41, 36, .18); border-radius: 50%; color: var(--ink); background: var(--surface); font-size: 1.55rem; cursor: pointer; }
+.project-guide-view { padding: 25px 0 64px; }
+.project-guide-header { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.project-guide-header .eyebrow { margin: 0; }
+.guide-back-button { min-height: 40px; padding: 8px 13px; border: 1px solid var(--green); border-radius: 4px; color: var(--green); background: var(--surface); font-size: .82rem; font-weight: 900; cursor: pointer; }
+.guide-back-button:hover { color: var(--surface); background: var(--green); }
+.project-guide-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: clamp(22px, 4vw, 48px); }
+.project-guide-art { position: sticky; top: 24px; min-height: 340px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.project-guide-art .dialog-art { height: min(45vw, 560px); min-height: 340px; }
+.project-guide-layout .dialog-body { padding: 0; }
 .dialog-art { position: relative; display: grid; height: 190px; place-items: center; overflow: hidden; }
 .dialog-art::after { position: absolute; top: 16px; left: 18px; padding: 5px 9px; border: 1px solid rgba(28, 41, 36, .2); border-radius: 15px; color: var(--ink); background: rgba(255, 254, 249, .88); content: "FINISHED LOOK"; font-size: .59rem; font-weight: 900; letter-spacing: .1em; }
 .dialog-art:has(.dialog-art-image)::before { display: none; }
@@ -308,10 +310,16 @@ kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color
 	.intro { min-height: 390px; grid-template-columns: 1fr .8fr; }
 	.intro-art { transform: scale(.88); }
 	.project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.project-guide-layout { grid-template-columns: minmax(0, 1fr); }
+	.project-guide-art { position: relative; top: auto; min-height: 250px; }
+	.project-guide-art .dialog-art { height: min(48vw, 380px); min-height: 250px; }
 }
 @media (max-width: 600px) {
 	.site-header, main, .site-footer { width: min(100% - 28px, 1240px); }
 	.site-header { height: 66px; }
+	.project-guide-view { padding-top: 16px; }
+	.project-guide-header { align-items: flex-start; flex-direction: column; gap: 10px; }
+	.project-guide-art, .project-guide-art .dialog-art { height: 220px; min-height: 220px; }
 	nav { gap: 12px; }
 	nav a { font-size: .78rem; }
 	.nav-link { white-space: nowrap; }
