@@ -198,7 +198,7 @@ kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color
 .project-card:hover { border-color: #9da99c; }
 .project-visual { position: relative; display: grid; width: 100%; height: 166px; min-height: 166px; place-items: center; overflow: hidden; border: 0; padding: 0; cursor: pointer; }
 .project-visual:focus-visible { outline-offset: -5px; }
-.project-visual::before, .dialog-art::before { position: absolute; inset: 12px; border: 1px dashed rgba(28, 41, 36, .24); content: ""; }
+.project-visual::before { position: absolute; inset: 12px; border: 1px dashed rgba(28, 41, 36, .24); content: ""; }
 .project-visual::after { position: absolute; right: -24px; bottom: -48px; width: 140px; aspect-ratio: 1; border: 1px solid rgba(28, 41, 36, .14); border-radius: 50%; content: ""; }
 .project-visual:has(.project-card-image)::before,
 .project-visual:has(.project-card-image)::after { display: none; }
@@ -243,29 +243,14 @@ kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color
 .project-guide-header .eyebrow { margin: 0; }
 .guide-back-button { min-height: 40px; padding: 8px 13px; border: 1px solid var(--green); border-radius: 4px; color: var(--green); background: var(--surface); font-size: .82rem; font-weight: 900; cursor: pointer; }
 .guide-back-button:hover { color: var(--surface); background: var(--green); }
-.project-guide-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: clamp(22px, 4vw, 48px); }
-.project-guide-art { position: sticky; top: 24px; min-height: 340px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.project-guide-art .dialog-art { height: min(45vw, 560px); min-height: 340px; }
-.project-guide-layout .dialog-body { padding: 0; }
-.dialog-art { position: relative; display: grid; height: 190px; place-items: center; overflow: hidden; }
-.dialog-art::after { position: absolute; top: 16px; left: 18px; padding: 5px 9px; border: 1px solid rgba(28, 41, 36, .2); border-radius: 15px; color: var(--ink); background: rgba(255, 254, 249, .88); content: "FINISHED LOOK"; font-size: .59rem; font-weight: 900; letter-spacing: .1em; }
-.dialog-art:has(.dialog-art-image)::before { display: none; }
-.dialog-art-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
-.dialog-art .project-emoji { font-size: 5rem; }
-.final-art-sticker { position: absolute; z-index: 1; display: grid; width: 47px; aspect-ratio: 1; place-items: center; border: 2px solid var(--surface); border-radius: 15px 15px 15px 5px; background: var(--yellow); box-shadow: 0 4px 10px rgba(28, 41, 36, .12); font-size: 1.65rem; transform: rotate(-8deg); }
-.final-art-sticker.sticker-one { top: 39px; left: 24%; }
-.final-art-sticker.sticker-two { right: 23%; bottom: 25px; background: var(--surface); transform: rotate(7deg); }
-.dialog-body { padding: 24px clamp(20px, 5vw, 38px) 30px; }
+.project-guide-layout { max-width: 1120px; margin: 0 auto; }
+.dialog-body { padding: 0; }
 .dialog-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; color: var(--green); font-size: .72rem; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
-.dialog-body h2 { padding-right: 26px; font-size: clamp(2rem, 6vw, 2.8rem); }
+.dialog-body h2 { font-size: clamp(2rem, 6vw, 2.8rem); }
 .dialog-summary { margin: 10px 0 22px; color: var(--muted); }
-.finished-look { display: grid; grid-template-columns: minmax(100px, .35fr) 1fr; align-items: center; gap: 6px 12px; margin: -5px 0 19px; padding: 12px 14px; border: 1px solid #c8d8ba; border-radius: 5px; background: linear-gradient(110deg, #eff5e9, #fbf3d9); }
-.finished-look.has-image { grid-template-columns: 1fr; }
-.finished-look { margin: -5px 0 19px; padding: 0; overflow: hidden; border: 1px solid #c8d8ba; border-radius: 5px; background: #e6e2d9; }
-.finished-look-image { display: block; width: 100%; height: 300px; max-height: 300px; object-fit: cover; border: 0; border-radius: 0; background: #e6e2d9; }
-.finished-look-image[hidden] { display: none; }
-.finished-look-label { margin: 0; color: var(--green); font-size: .63rem; font-weight: 900; letter-spacing: .08em; }
-.finished-look > p:last-child { margin: 0; color: var(--ink); font-size: .79rem; line-height: 1.4; }
+.finished-look { margin: 0 0 19px; padding: 14px 16px; border-left: 3px solid #c8d8ba; border-radius: 5px; background: linear-gradient(110deg, #eff5e9, #fbf3d9); }
+.finished-look-label { margin: 0 0 5px; color: var(--green); font-size: .63rem; font-weight: 900; letter-spacing: .08em; }
+.finished-look > p:last-child { margin: 0; color: var(--ink); font-size: .84rem; line-height: 1.45; }
 .dialog-body h3 { margin: 20px 0 8px; font-family: var(--serif); font-size: 1.24rem; font-weight: 600; }
 .materials-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .material-chip { display: grid; min-height: 100px; align-content: center; justify-items: center; gap: 7px; padding: 8px 7px; border: 1px solid var(--line); border-radius: 7px; background: #fffdf5; text-align: center; }
@@ -310,16 +295,12 @@ kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 3px; color
 	.intro { min-height: 390px; grid-template-columns: 1fr .8fr; }
 	.intro-art { transform: scale(.88); }
 	.project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.project-guide-layout { grid-template-columns: minmax(0, 1fr); }
-	.project-guide-art { position: relative; top: auto; min-height: 250px; }
-	.project-guide-art .dialog-art { height: min(48vw, 380px); min-height: 250px; }
 }
 @media (max-width: 600px) {
 	.site-header, main, .site-footer { width: min(100% - 28px, 1240px); }
 	.site-header { height: 66px; }
 	.project-guide-view { padding-top: 16px; }
 	.project-guide-header { align-items: flex-start; flex-direction: column; gap: 10px; }
-	.project-guide-art, .project-guide-art .dialog-art { height: 220px; min-height: 220px; }
 	nav { gap: 12px; }
 	nav a { font-size: .78rem; }
 	.nav-link { white-space: nowrap; }

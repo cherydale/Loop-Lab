@@ -873,36 +873,8 @@ function openProject(project, addHistory = true) {
 	document.getElementById('dialog-title').textContent = project.title;
 	document.getElementById('dialog-summary').textContent = project.summary;
 	document.getElementById('dialog-finish').textContent = project.finish;
-	const finishImage = document.getElementById('dialog-finish-image');
-	const finishedLook = finishImage.closest('.finished-look');
-	if (project.finishImage) {
-		finishImage.src = project.finishImage;
-		finishImage.alt = project.finishImageAlt;
-		finishImage.hidden = false;
-		finishedLook.classList.add('has-image');
-	} else {
-		finishImage.hidden = true;
-		finishImage.removeAttribute('src');
-		finishImage.alt = '';
-		finishedLook.classList.remove('has-image');
-	}
 	document.getElementById('dialog-material').textContent = project.material;
 	document.getElementById('dialog-time').textContent = `${project.time} · ${project.age}`;
-
-	const dialogArt = document.getElementById('dialog-art');
-	dialogArt.className = `dialog-art tone-${project.tone}`;
-	if (project.finishImage) {
-		const artImage = makeElement('img', 'dialog-art-image');
-		artImage.src = project.finishImage;
-		artImage.alt = project.finishImageAlt;
-		dialogArt.replaceChildren(artImage);
-	} else {
-		dialogArt.replaceChildren(
-			makeElement('span', 'final-art-sticker sticker-one', project.stepIcons[0]),
-			makeElement('span', 'final-art-sticker sticker-two', project.stepIcons[2]),
-			makeElement('span', 'project-emoji', project.icon)
-		);
-	}
 
 	const materialsList = document.getElementById('dialog-materials');
 	materialsList.replaceChildren(...project.materials.map(material => {
