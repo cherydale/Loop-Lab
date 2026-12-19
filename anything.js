@@ -873,6 +873,16 @@ function openProject(project, addHistory = true) {
 	document.getElementById('dialog-title').textContent = project.title;
 	document.getElementById('dialog-summary').textContent = project.summary;
 	document.getElementById('dialog-finish').textContent = project.finish;
+	const finishImage = document.getElementById('dialog-finish-image');
+	if (project.finishImage) {
+		finishImage.src = project.finishImage;
+		finishImage.alt = project.finishImageAlt || `Finished ${project.title} project`;
+		finishImage.hidden = false;
+	} else {
+		finishImage.removeAttribute('src');
+		finishImage.alt = '';
+		finishImage.hidden = true;
+	}
 	document.getElementById('dialog-material').textContent = project.material;
 	document.getElementById('dialog-time').textContent = `${project.time} · ${project.age}`;
 
