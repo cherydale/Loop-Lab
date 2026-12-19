@@ -636,7 +636,6 @@ function renderRecommendations() {
 
 	const ready = scoredProjects.filter(result => result.missing.length === 0);
 	const matches = ready.length ? ready : scoredProjects
-		.sort((first, second) => first.missing.length - second.missing.length || second.matchedMaterials - first.matchedMaterials)
 		.slice(0, 4);
 
 	if (ready.length) {
@@ -1015,6 +1014,52 @@ document.addEventListener('keydown', event => {
 		searchInput.focus();
 	}
 });
+
+const pageViews = Array.from(document.querySelectorAll('[data-page-view]'));
+const viewTitles = {
+	home: 'Loop Lab | Make more from what you have',
+	make: 'Loop Lab | Make new things'
+};
+
+function showPage(viewName, addHistory) {
+	const selectedView = pageViews.find(view => view.dataset.pageView === viewName);
+	if (!selectedView) return;
+
+	pageViews.forEach(view => {
+		view.hidden = view !== selectedView;
+	});
+
+	document.querySelectorAll('.main-nav [data-open-view]').forEach(button => {
+		const isActive = button.dataset.openView === viewName;
+		button.classList.toggle('active', isActive);
+		if (isActive) {
+			button.setAttribute('aria-current', 'page');
+		} else {
+			button.removeAttribute('aria-current');
+		}
+	});
+
+	document.title = viewTitles[viewName];
+	if (addHistory && window.location.hash !== `#${viewName}`) {
+		window.history.pushState({ view: viewName }, '', `#${viewName}`);
+	}
+	window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+document.querySelectorAll('[data-open-view]').forEach(control => {
+	control.addEventListener('click', event => {
+		event.preventDefault();
+		showPage(control.dataset.openView, true);
+	});
+});
+
+window.addEventListener('popstate', () => {
+	const requestedView = window.location.hash.slice(1);
+	showPage(viewTitles[requestedView] ? requestedView : 'make', false);
+});
+
+const initialView = window.location.hash.slice(1);
+showPage(viewTitles[initialView] ? initialView : 'make', false);
 
 renderInventory();
 renderRecommendations();
