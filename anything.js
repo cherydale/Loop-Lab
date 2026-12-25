@@ -13,6 +13,13 @@ const projects = [
 		finish: 'A shallow cardboard course with raised edges, colorful ramps and tunnels, a paper windmill, and a finish hole to aim for.',
 		finishImage: 'assets/cardboard-mini-golf.png',
 		finishImageAlt: 'A handmade cardboard mini-golf course with raised walls, a blue ramp, paper obstacles, a yellow windmill, and a finish hole.',
+		stepImages: [
+			'assets/cardboard-mini-golf-step-1.png',
+			'assets/cardboard-mini-golf-step-2.png',
+			'assets/cardboard-mini-golf-step-3.png',
+			'assets/cardboard-mini-golf-step-4.png',
+			'assets/cardboard-mini-golf-step-5.png'
+		],
 		needs: { cardboardSquares: 3, scrapPaperSheets: 3, tapeMeters: 0.5, pingPongBalls: 1 },
 		materials: ['3 sturdy cardboard pieces (or a shallow box)', 'At least 3 sheets of scrap paper', 'Tape', '1 ping-pong ball'],
 		steps: [
@@ -37,6 +44,12 @@ const projects = [
 		finish: 'Six bright bottle pins lined up for a soft-ball bowling game.',
 		finishImage: 'assets/bottle-cap-bowling.png',
 		finishImageAlt: 'Colorful decorated plastic bottles set up as bowling pins with a ball on a wooden floor.',
+		stepImages: [
+			'assets/bottle-cap-bowling-step-1.png',
+			'assets/bottle-cap-bowling-step-2.png',
+			'assets/bottle-cap-bowling-step-3.png',
+			'assets/bottle-cap-bowling-step-4.png'
+		],
 		needs: { plasticBottles: 6, scrapPaperSheets: 1, tapeMeters: 0.3, softBalls: 1 },
 		materials: ['6 clean, empty plastic bottles', 'Scrap paper', 'Tape', 'A soft ball'],
 		steps: [
@@ -60,6 +73,12 @@ const projects = [
 		finish: 'A friendly sock character with a paper face and yarn hair, ready for a puppet show.',
 		finishImage: 'assets/sock-puppet-pal.png',
 		finishImageAlt: 'A colorful striped sock puppet with large eyes, yarn hair, and a paper sign.',
+		stepImages: [
+			'assets/sock-puppet-pal-step-1.png',
+			'assets/sock-puppet-pal-step-2.png',
+			'assets/sock-puppet-pal-step-3.png',
+			'assets/sock-puppet-pal-step-4.png'
+		],
 		needs: { oldSocks: 1, fabricSquares: 1, scrapPaperSheets: 1, stringMeters: 0.2 },
 		materials: ['Clean old sock', 'Paper scraps', 'Yarn or fabric scraps', 'Glue', 'Markers'],
 		steps: [
@@ -83,6 +102,12 @@ const projects = [
 		finish: 'A colorful carton-cup bug with paper wings, spots, and a whole bug-band to join.',
 		finishImage: 'assets/egg-carton-bug-band.png',
 		finishImageAlt: 'A row of colorful egg-carton bugs decorated with wings, antennae, and playful faces.',
+		stepImages: [
+			'assets/egg-carton-bug-band-step-1.png',
+			'assets/egg-carton-bug-band-step-2.png',
+			'assets/egg-carton-bug-band-step-3.png',
+			'assets/egg-carton-bug-band-step-4.png'
+		],
 		needs: { eggCartons: 1, scrapPaperSheets: 1, stringMeters: 0.3 },
 		materials: ['Clean egg carton', 'Paper scraps', 'Markers', 'Glue', 'String'],
 		steps: [
@@ -106,6 +131,12 @@ const projects = [
 		finish: 'A decorated explorer scope made from a paper tube, ready for pretend nature spotting.',
 		finishImage: 'assets/backyard-explorer-scope.png',
 		finishImageAlt: 'A decorated cardboard tube explorer scope resting on a picnic table outdoors.',
+		stepImages: [
+			'assets/backyard-explorer-scope-step-1.png',
+			'assets/backyard-explorer-scope-step-2.png',
+			'assets/backyard-explorer-scope-step-3.png',
+			'assets/backyard-explorer-scope-step-4.png'
+		],
 		needs: { paperTubes: 1, scrapPaperSheets: 1, tapeMeters: 0.2 },
 		materials: ['Paper towel tube', 'Scrap paper', 'Tape', 'Markers'],
 		steps: [
@@ -129,6 +160,12 @@ const projects = [
 		finish: 'A small tub planter on a tray, with soil and seeds growing in a sunny spot.',
 		finishImage: 'assets/window-sill-seed-starter.png',
 		finishImageAlt: 'A decorated seed starter tub with seedlings growing on a sunny windowsill.',
+		stepImages: [
+			'assets/window-sill-seed-starter-step-1.png',
+			'assets/window-sill-seed-starter-step-2.png',
+			'assets/window-sill-seed-starter-step-3.png',
+			'assets/window-sill-seed-starter-step-4.png'
+		],
 		needs: { foodTubs: 1 },
 		materials: ['Clean yogurt tub', 'Potting soil', 'Seeds', 'Spoon', 'Tray'],
 		steps: [
@@ -152,6 +189,12 @@ const projects = [
 		finish: 'A colorful upright desk caddy with separate cardboard-tube holders for pencils and pens.',
 		finishImage: 'assets/cereal-box-desk-caddy.png',
 		finishImageAlt: 'A decorated cardboard desk caddy with cardboard-tube holders full of pencils, markers, and scissors.',
+		stepImages: [
+			'assets/cereal-box-desk-caddy-step-1.png',
+			'assets/cereal-box-desk-caddy-step-2.png',
+			'assets/cereal-box-desk-caddy-step-3.png',
+			'assets/cereal-box-desk-caddy-step-4.png'
+		],
 		needs: { cardboardBoxes: 1, paperTubes: 3, scrapPaperSheets: 2, tapeMeters: 0.5 },
 		materials: ['Cereal box', 'Clean cardboard tubes', 'Scrap paper', 'Tape', 'Glue'],
 		steps: [
@@ -175,6 +218,12 @@ const projects = [
 		finish: 'A decorated tub drum with rubber-band strings stretched across its top.',
 		finishImage: 'assets/rubber-band-rhythm-drum.png',
 		finishImageAlt: 'A colorful decorated tub drum with rubber bands stretched across the top.',
+		stepImages: [
+			'assets/rubber-band-rhythm-drum-step-1.png',
+			'assets/rubber-band-rhythm-drum-step-2.png',
+			'assets/rubber-band-rhythm-drum-step-3.png',
+			'assets/rubber-band-rhythm-drum-step-4.png'
+		],
 		needs: { foodTubs: 1, rubberBands: 5, scrapPaperSheets: 1 },
 		materials: ['Clean, empty food tub', 'Wide rubber bands', 'Paper', 'Markers'],
 		steps: [
@@ -198,6 +247,12 @@ const projects = [
 		finish: 'A smiling octopus face above a fork handle, with yarn tentacles ready to wiggle.',
 		finishImage: 'assets/plastic-fork-octopus.png',
 		finishImageAlt: 'A smiling paper octopus puppet mounted on a plastic fork with colorful yarn tentacles.',
+		stepImages: [
+			'assets/plastic-fork-octopus-step-1.png',
+			'assets/plastic-fork-octopus-step-2.png',
+			'assets/plastic-fork-octopus-step-3.png',
+			'assets/plastic-fork-octopus-step-4.png'
+		],
 		needs: { plasticForks: 1, scrapPaperSheets: 1, stringMeters: 0.3, tapeMeters: 0.2 },
 		materials: ['1 clean plastic fork', 'Scrap paper', 'Yarn or string', 'Tape', 'Markers'],
 		steps: [
@@ -221,6 +276,12 @@ const projects = [
 		finish: 'Two colorful bottle-cap tops with blunt stick handles, ready to spin on a tabletop.',
 		finishImage: 'assets/bottle-cap-spinning-tops.png',
 		finishImageAlt: 'Two colorful bottle-cap spinning tops decorated with bright patterns and blunt craft-stick handles.',
+		stepImages: [
+			'assets/bottle-cap-spinning-tops-step-1.png',
+			'assets/bottle-cap-spinning-tops-step-2.png',
+			'assets/bottle-cap-spinning-tops-step-3.png',
+			'assets/bottle-cap-spinning-tops-step-4.png'
+		],
 		needs: { bottleCaps: 2, craftSticks: 2, scrapPaperSheets: 1 },
 		materials: ['2 clean, large bottle caps', '2 blunt craft sticks', 'Scrap paper', 'Tape or glue'],
 		steps: [
@@ -244,6 +305,12 @@ const projects = [
 		finish: 'A friendly little box creature with paper ears, a bright face, and bottle-cap feet.',
 		finishImage: 'assets/cardboard-box-creature.png',
 		finishImageAlt: 'A smiling cardboard-box creature with large eyes, a paper control panel, colorful buttons, antennae, and white feet.',
+		stepImages: [
+			'assets/cardboard-box-creature-step-1.png',
+			'assets/cardboard-box-creature-step-2.png',
+			'assets/cardboard-box-creature-step-3.png',
+			'assets/cardboard-box-creature-step-4.png'
+		],
 		needs: { cardboardBoxes: 1, scrapPaperSheets: 2, tapeMeters: 0.3 },
 		materials: ['Small clean cardboard box', 'Scrap paper', 'Tape or glue', 'Markers', 'Clean bottle caps (optional)'],
 		steps: [
@@ -267,6 +334,12 @@ const projects = [
 		finish: 'A shallow maze with taped cardboard tracks, a few turns, and a marked finish goal.',
 		finishImage: 'assets/shoebox-marble-maze.png',
 		finishImageAlt: 'A cardboard shoebox maze with twisting walls, a start area, a finish area, and a small marble.',
+		stepImages: [
+			'assets/shoebox-marble-maze-step-1.png',
+			'assets/shoebox-marble-maze-step-2.png',
+			'assets/shoebox-marble-maze-step-3.png',
+			'assets/shoebox-marble-maze-step-4.png'
+		],
 		needs: { cardboardBoxes: 1, cardboardSquares: 4, tapeMeters: 0.7, pingPongBalls: 1 },
 		materials: ['Clean shallow box', '4 cardboard strips', 'Tape', '1 small ball or marble', 'Pencil'],
 		steps: [
@@ -510,7 +583,6 @@ const projects = [
 
 const projectGrid = document.getElementById('project-grid');
 const searchInput = document.getElementById('search-input');
-const resultCount = document.getElementById('result-count');
 const emptyState = document.getElementById('empty-state');
 const inventoryList = document.getElementById('inventory-list');
 const recommendationList = document.getElementById('recommendation-list');
@@ -713,7 +785,6 @@ function renderProjects() {
 		projectGrid.append(card);
 	});
 
-	resultCount.textContent = String(visibleProjects.length);
 	emptyState.hidden = visibleProjects.length !== 0;
 }
 
@@ -791,6 +862,14 @@ function drawStepSupplies(parent, category) {
 }
 
 function renderStepArtwork(project, stepIndex) {
+	if (project.stepImages && project.stepImages[stepIndex]) {
+		const image = document.createElement('img');
+		image.className = 'step-photo';
+		image.src = project.stepImages[stepIndex];
+		image.alt = `Photo for step ${stepIndex + 1} of ${project.title}: ${project.steps[stepIndex]}`;
+		return image;
+	}
+
 	const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 	svg.setAttribute('class', 'step-artwork');
 	svg.setAttribute('viewBox', '0 0 720 250');
